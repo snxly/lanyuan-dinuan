@@ -1,5 +1,5 @@
 const { isLoggedIn, setToken, setUser, clearToken, getUser } = require('../../utils/auth');
-const { post } = require('../../utils/api');
+const { post, get } = require('../../utils/api');
 
 const app = getApp();
 
@@ -52,7 +52,6 @@ Page({
 
   async fetchMyFeeds() {
     try {
-      const { get } = require('../../utils/api');
       const feeds = await get('/feed', { page: 1, page_size: 50 });
       this.setData({ myFeeds: feeds });
     } catch (err) { /* handled */ }

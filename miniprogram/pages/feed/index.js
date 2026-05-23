@@ -1,4 +1,4 @@
-const { get } = require('../../utils/api');
+const { get, post } = require('../../utils/api');
 const { isLoggedIn } = require('../../utils/auth');
 
 Page({
@@ -57,7 +57,7 @@ Page({
     if (!isLoggedIn()) { wx.showToast({ title: '请先登录', icon: 'none' }); return; }
     const id = e.currentTarget.dataset.id;
     try {
-      await require('../../utils/api').post(`/feed/${id}/like`);
+      await post(`/feed/${id}/like`);
       const feeds = this.data.feeds.map(f =>
         f.id === id ? { ...f, like_count: f.like_count + 1 } : f
       );

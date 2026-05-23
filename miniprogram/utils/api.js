@@ -46,4 +46,4 @@ function post(path, data = {}) {
   return request('POST', path, data);
 }
 
-module.exports = { get, post };
+module.exports = { get, post, BASE_URL };

@@ -1,4 +1,5 @@
 const { isLoggedIn, getToken } = require('../../utils/auth');
+const { BASE_URL } = require('../../utils/api');
 
 Page({
   data: {
@@ -35,51 +36,59 @@ Page({
 
     try {
       const token = getToken();
+      let buffer = '';
       const task = wx.request({
-        url: 'https://your-domain.com/api/ai/query',
+        url: `${BASE_URL}/ai/query`,
         method: 'POST',
         header: {
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${token}`,
-          'Accept': 'text/event-stream',
         },
         data: { question: text },
         enableChunked: true,
         responseType: 'text',
-        success: () => {},
+        complete: () => {
+          this.setData({ loading: false });
+        },
       });
 
       let fullText = '';
       task.onChunkReceived(res => {
-        const chunk = res.data;
-        const lines = chunk.split('\n');
-        for (const line of lines) {
-          if (line.startsWith('event: ')) {
-            // event type line, handled below
-          } else if (line.startsWith('data: ')) {
-            try {
-              const data = JSON.parse(line.slice(6).trim());
-              if (data.total !== undefined) {
-                fullText += `\n\n查询完成，共 ${data.total} 条结果。`;
-                this.updateAIMessage(aiMsgIndex, fullText, null);
-              } else if (data.sql) {
-                fullText += `[SQL] ${data.sql}\n\n`;
-                this.updateAIMessage(aiMsgIndex, fullText, null);
-              } else {
-                if (!this.data.messages[aiMsgIndex].data) {
-                  this.updateAIMessage(aiMsgIndex, fullText, [data]);
-                } else {
-                  const arr = [...this.data.messages[aiMsgIndex].data, data];
-                  this.updateAIMessage(aiMsgIndex, fullText, arr);
+        buffer += res.data;
+        // Parse complete SSE events (separated by \n\n)
+        const parts = buffer.split('\n\n');
+        buffer = parts.pop(); // Keep incomplete part in buffer
+
+        for (const part of parts) {
+          const lines = part.split('\n');
+          let eventType = '';
+          for (const line of lines) {
+            if (line.startsWith('event: ')) {
+              eventType = line.slice(7).trim();
+            } else if (line.startsWith('data: ')) {
+              try {
+                const data = JSON.parse(line.slice(6).trim());
+                if (eventType === 'done' || data.total !== undefined) {
+                  fullText += `\n\n查询完成，共 ${data.total} 条结果。`;
+                  this.updateAIMessage(aiMsgIndex, fullText, null);
+                } else if (eventType === 'thinking' || data.sql) {
+                  fullText += `[SQL] ${data.sql}\n\n`;
+                  this.updateAIMessage(aiMsgIndex, fullText, null);
+                } else if (eventType === 'data') {
+                  if (!this.data.messages[aiMsgIndex].data) {
+                    this.updateAIMessage(aiMsgIndex, fullText, [data]);
+                  } else {
+                    const arr = [...this.data.messages[aiMsgIndex].data, data];
+                    this.updateAIMessage(aiMsgIndex, fullText, arr);
+                  }
+                } else if (eventType === 'error') {
+                  fullText += `\n\n查询出错: ${data.error}`;
+                  this.updateAIMessage(aiMsgIndex, fullText, null);
                 }
-              }
-            } catch (e) { /* partial chunk, ignore */ }
+              } catch (e) { /* skip parse errors */ }
+            }
           }
         }
-      });
-
-      task.onChunkReceived(() => {
-        this.setData({ loading: false });
       });
 
     } catch (err) {
