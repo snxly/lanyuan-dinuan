@@ -3,12 +3,18 @@ const paymentModel = require('../models/payment');
 
 const router = express.Router();
 
-const currentYear = new Date().getFullYear();
+let latestYear = null;
+
+async function getLatestYear() {
+  if (latestYear) return latestYear;
+  latestYear = await paymentModel.getLatestYear();
+  return latestYear;
+}
 
 router.get('/dashboard', async (req, res) => {
   try {
     const communityId = parseInt(req.query.community_id) || 1;
-    const year = parseInt(req.query.year) || currentYear;
+    const year = parseInt(req.query.year) || await getLatestYear();
     const data = await paymentModel.getDashboard(communityId, year);
     res.json(data);
   } catch (err) {
@@ -19,7 +25,7 @@ router.get('/dashboard', async (req, res) => {
 
 router.get('/trend', async (req, res) => {
   try {
-    const year = parseInt(req.query.year) || currentYear;
+    const year = parseInt(req.query.year) || await getLatestYear();
     const days = parseInt(req.query.days) || 30;
     const data = await paymentModel.getTrend(year, days);
     res.json(data);
@@ -31,7 +37,7 @@ router.get('/trend', async (req, res) => {
 
 router.get('/recent', async (req, res) => {
   try {
-    const year = parseInt(req.query.year) || currentYear;
+    const year = parseInt(req.query.year) || await getLatestYear();
     const limit = Math.min(parseInt(req.query.limit) || 20, 100);
     const data = await paymentModel.getRecent(year, limit);
     res.json(data);

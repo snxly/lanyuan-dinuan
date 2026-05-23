@@ -56,6 +56,13 @@ const paymentModel = {
     return rows;
   },
 
+  async getLatestYear() {
+    const [rows] = await pool.query(
+      'SELECT MAX(CAST(paymentYear AS UNSIGNED)) AS year FROM simple_payment'
+    );
+    return rows[0].year || new Date().getFullYear();
+  },
+
   async getRecent(year, limit = 20) {
     const [rows] = await pool.query(
       `SELECT payTime AS pay_time, CAST(payAmt AS DECIMAL(15,2)) AS pay_amount, payNo AS pay_no

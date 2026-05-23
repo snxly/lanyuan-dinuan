@@ -1,6 +1,6 @@
 const { getToken } = require('./auth');
 
-const BASE_URL = 'https://your-domain.com/api';
+const BASE_URL = 'https://localhost:3000/api';
 
 function request(method, path, data, options = {}) {
   return new Promise((resolve, reject) => {
