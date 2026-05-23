@@ -1,0 +1,26 @@
+.page { padding: 16px; }
+.login-area { text-align: center; padding: 60px 0; }
+.avatar-placeholder {
+  width: 80px; height: 80px; border-radius: 50%; background: #f5e1ce;
+  margin: 0 auto 16px; font-size: 40px; line-height: 80px;
+}
+.login-hint { font-size: 14px; color: #b87a4a; display: block; margin-bottom: 24px; }
+.login-btn {
+  width: 200px; padding: 14px; border-radius: 14px;
+  background: linear-gradient(135deg, #07c160, #06ad56);
+  color: white; font-size: 16px; font-weight: 600; border: none;
+}
+.profile { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
+.profile-avatar { width: 60px; height: 60px; border-radius: 50%; }
+.profile-name { font-size: 17px; font-weight: 700; display: block; }
+.profile-id { font-size: 12px; color: #b87a4a; }
+.logout-btn { margin-left: auto; padding: 6px 14px; border-radius: 20px; background: #fdf0e4; color: #b87a4a; font-size: 12px; border: none; }
+.section-title { font-size: 14px; font-weight: 700; margin-bottom: 12px; }
+.my-feed-item {
+  background: white; padding: 12px; border-radius: 8px; margin-bottom: 6px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.my-feed-temp { font-size: 13px; font-weight: 600; color: #e8890c; margin-right: 8px; }
+.my-feed-satis { font-size: 12px; color: #5c3a1e; }
+.my-feed-time { font-size: 11px; color: #a0b4c0; }
+.empty { text-align: center; padding: 30px; color: #b87a4a; font-size: 13px; }

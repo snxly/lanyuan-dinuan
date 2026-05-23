@@ -1,0 +1,24 @@
+<view class="page">
+  <view class="hint">
+    💡 试试问：3号楼缴费率是多少？有哪些业主还没缴费？
+  </view>
+
+  <view class="chat-list" id="chatList">
+    <view wx:for="{{messages}}" wx:key="id" class="chat-msg {{item.role === 'user' ? 'user' : 'ai'}}">
+      <view class="chat-bubble">
+        <text>{{item.text}}</text>
+        <view wx:if="{{item.data}}" class="chat-data-table">
+          <view wx:for="{{item.data}}" wx:for-item="row" wx:key="index" class="chat-data-row">
+            <text wx:for="{{row}}" wx:for-item="val" wx:key="key" class="chat-data-cell">{{val}}</text>
+          </view>
+        </view>
+        <text wx:if="{{loading && index === messages.length - 1 && item.role === 'ai' && !item.text}}" class="cursor">▍</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="chat-input-bar">
+    <input class="chat-input" placeholder="输入你想查询的问题…" value="{{inputText}}" bindinput="onInput" confirm-type="send" bindconfirm="sendMessage" disabled="{{loading}}" />
+    <button class="chat-send" bindtap="sendMessage" disabled="{{loading}}">发送</button>
+  </view>
+</view>

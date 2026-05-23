@@ -1,0 +1,30 @@
+<view class="page" wx:if="{{feed}}">
+  <view class="feed-card">
+    <view class="feed-header">
+      <text class="feed-nickname">{{feed.nickname}}</text>
+      <text class="feed-time">{{feed.record_time}}</text>
+    </view>
+    <view class="feed-tags">
+      <text class="tag tag-temp">{{feed.temperature_range}}</text>
+      <text class="tag">{{feed.satisfaction_level}}</text>
+      <text class="tag">{{feed.room_location}}</text>
+    </view>
+    <view wx:if="{{feed.notes}}" class="feed-text">{{feed.notes}}</view>
+    <image wx:if="{{feed.image_url}}" class="feed-image" src="{{feed.image_url}}" mode="widthFix" />
+  </view>
+
+  <view class="comments-section">
+    <view class="section-title">评论 ({{comments.length}})</view>
+    <view wx:for="{{comments}}" wx:key="id" class="comment-item">
+      <text class="comment-user">{{item.nickname}}：</text>
+      <text class="comment-content">{{item.content}}</text>
+      <text class="comment-time">{{item.created_at}}</text>
+    </view>
+    <view wx:if="{{comments.length === 0}}" class="no-comments">暂无评论</view>
+  </view>
+
+  <view class="comment-input-bar">
+    <input class="comment-input" placeholder="写评论…" value="{{commentText}}" bindinput="onCommentInput" confirm-type="send" bindconfirm="onSubmitComment" />
+    <button class="comment-send" bindtap="onSubmitComment">发送</button>
+  </view>
+</view>

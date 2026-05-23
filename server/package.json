@@ -1,0 +1,19 @@
+{
+  "name": "lanyuan-heating-server",
+  "version": "1.0.0",
+  "description": "兰园地暖小程序后端",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js"
+  },
+  "dependencies": {
+    "axios": "^1.7.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.0",
+    "express": "^4.21.0",
+    "jsonwebtoken": "^9.0.0",
+    "mysql2": "^3.11.0",
+    "openai": "^4.67.0"
+  }
+}

@@ -1,0 +1,65 @@
+<view class="page">
+  <view class="header">
+    <picker mode="selector" range="{{communities}}" value="{{communityIndex}}" bindchange="onCommunityChange">
+      <view class="community-picker">{{communities[communityIndex]}} ▾</view>
+    </picker>
+  </view>
+
+  <view class="kpi-grid">
+    <view class="kpi-card featured">
+      <view class="kpi-label">缴费完成进度</view>
+      <view class="kpi-value-row">
+        <text class="kpi-value">{{dashboard.paid_count}}</text>
+        <text class="kpi-unit">户 / {{dashboard.total_households}}户</text>
+      </view>
+      <view class="progress-wrap">
+        <view class="progress-text">
+          <text>缴费率</text><text>{{dashboard.paid_percentage}}%</text>
+        </view>
+        <view class="progress-bar">
+          <view class="progress-fill" style="width:{{dashboard.paid_percentage}}%"></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="kpi-card">
+      <view class="kpi-label">已缴费户数</view>
+      <view class="kpi-value">{{dashboard.paid_count}}<text class="kpi-unit">户</text></view>
+    </view>
+
+    <view class="kpi-card">
+      <view class="kpi-label">今日新增</view>
+      <view class="kpi-value">{{dashboard.today_new_count}}<text class="kpi-unit">户</text></view>
+    </view>
+
+    <view class="kpi-card">
+      <view class="kpi-label">缴费总金额</view>
+      <view class="kpi-value">{{dashboard.total_amount / 10000}}<text class="kpi-unit">万</text></view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">每日缴费趋势</view>
+    <view class="chart">
+      <view class="chart-bars">
+        <view wx:for="{{trend}}" wx:key="date" class="chart-col">
+          <view class="chart-bar" style="height:{{item.count / chartMax * 100}}%"></view>
+          <text class="chart-label">{{item.date.slice(5)}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">最新缴费明细</view>
+    <view class="payment-list">
+      <view wx:for="{{payments}}" wx:key="pay_no" class="payment-item">
+        <view class="payment-left">
+          <text class="payment-amount">¥{{item.pay_amount}}</text>
+          <text class="payment-time">{{item.pay_time}}</text>
+        </view>
+        <text class="payment-no">{{item.pay_no}}</text>
+      </view>
+    </view>
+  </view>
+</view>

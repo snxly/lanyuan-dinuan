@@ -1,0 +1,23 @@
+.page { padding: 16px; padding-bottom: 60px; }
+.feed-card { background: white; border-radius: 14px; padding: 16px; margin-bottom: 16px; }
+.feed-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.feed-nickname { font-size: 15px; font-weight: 600; }
+.feed-time { font-size: 12px; color: #a0b4c0; }
+.feed-tags { display: flex; gap: 6px; margin-bottom: 8px; }
+.tag { padding: 3px 8px; border-radius: 12px; font-size: 11px; background: #fdf0e4; color: #5c3a1e; }
+.tag-temp { background: #fef3e4; color: #e8890c; }
+.feed-text { font-size: 14px; line-height: 1.6; margin-bottom: 10px; }
+.feed-image { width: 100%; border-radius: 10px; }
+.section-title { font-size: 14px; font-weight: 700; margin-bottom: 12px; }
+.comment-item { padding: 10px 0; border-bottom: 1px solid #fdf0e4; }
+.comment-user { font-size: 13px; font-weight: 600; color: #5c3a1e; }
+.comment-content { font-size: 13px; color: #2d1a0a; }
+.comment-time { font-size: 10px; color: #a0b4c0; margin-left: 8px; }
+.no-comments { text-align: center; color: #b87a4a; font-size: 13px; padding: 20px; }
+.comment-input-bar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  display: flex; gap: 8px; padding: 10px 16px;
+  background: white; border-top: 1px solid #f5e1ce;
+}
+.comment-input { flex: 1; padding: 8px 12px; background: #fef9f4; border-radius: 20px; font-size: 13px; }
+.comment-send { padding: 8px 16px; background: #e8890c; color: white; border-radius: 20px; font-size: 13px; border: none; }

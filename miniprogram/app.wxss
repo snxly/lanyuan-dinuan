@@ -1,0 +1,22 @@
+page {
+  --amber: #e8890c;
+  --amber-light: #fef3e4;
+  --ember: #d4571e;
+  --warm-100: #fef9f4;
+  --warm-200: #fdf0e4;
+  --warm-300: #f5e1ce;
+  --warm-600: #b87a4a;
+  --warm-800: #5c3a1e;
+  --warm-900: #2d1a0a;
+  --green: #4a9c5b;
+  --green-bg: #edf7ef;
+  --red: #c0392b;
+  --red-bg: #fef0ef;
+  --radius-sm: 8px;
+  --radius: 14px;
+
+  background-color: var(--warm-100);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif;
+  color: var(--warm-900);
+  font-size: 14px;
+}

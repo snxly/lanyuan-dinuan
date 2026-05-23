@@ -1,0 +1,73 @@
+<view class="page">
+  <view class="form-group">
+    <text class="form-label">选择小区</text>
+    <picker mode="selector" range="{{communities}}" value="{{communityIndex}}" bindchange="onCommunityChange">
+      <view class="picker">{{communities[communityIndex]}}</view>
+    </picker>
+  </view>
+
+  <view class="form-row">
+    <view class="form-group flex-1">
+      <text class="form-label">楼栋</text>
+      <input class="input" placeholder="例：3" value="{{building}}" bindinput="onBuildingInput" bindblur="validateRoom" />
+    </view>
+    <view class="form-group flex-1">
+      <text class="form-label">单元</text>
+      <input class="input" placeholder="例：2" value="{{unit}}" bindinput="onUnitInput" bindblur="validateRoom" />
+    </view>
+    <view class="form-group flex-1">
+      <text class="form-label">房号</text>
+      <input class="input" placeholder="例：101" value="{{room}}" bindinput="onRoomInput" bindblur="validateRoom" />
+    </view>
+  </view>
+
+  <view wx:if="{{validationMsg}}" class="validation-msg {{roomValidated ? 'valid' : 'invalid'}}">
+    <text>{{validationMsg}}</text>
+  </view>
+
+  <view class="form-group">
+    <text class="form-label">温度范围</text>
+    <picker mode="selector" range="{{tempRanges}}" value="{{tempIndex}}" bindchange="onTempChange">
+      <view class="picker">{{tempRanges[tempIndex]}}</view>
+    </picker>
+  </view>
+
+  <view class="form-group">
+    <text class="form-label">满意程度</text>
+    <picker mode="selector" range="{{satisfactions}}" value="{{satisIndex}}" bindchange="onSatisChange">
+      <view class="picker">{{satisfactions[satisIndex]}}</view>
+    </picker>
+  </view>
+
+  <view class="form-group">
+    <text class="form-label">房间位置</text>
+    <picker mode="selector" range="{{locations}}" value="{{locIndex}}" bindchange="onLocChange">
+      <view class="picker">{{locations[locIndex]}}</view>
+    </picker>
+  </view>
+
+  <view class="form-group">
+    <text class="form-label">说点什么</text>
+    <textarea class="textarea" placeholder="分享你家的温度情况…" value="{{notes}}" bindinput="onNotesInput" />
+  </view>
+
+  <view class="form-group">
+    <text class="form-label">
+      上传照片
+      <text wx:if="{{imageRequired}}" class="required">*</text>
+      <text wx:else class="optional">（选填）</text>
+    </text>
+    <view wx:if="{{imagePath}}" class="image-preview-wrap">
+      <image class="image-preview" src="{{imagePath}}" mode="aspectFill" />
+      <view class="image-remove" bindtap="onRemoveImage">✕</view>
+    </view>
+    <view wx:else class="image-upload" bindtap="onChooseImage">
+      <text class="upload-icon">📷</text>
+      <text class="upload-text">点击上传</text>
+    </view>
+  </view>
+
+  <button class="submit-btn" bindtap="onSubmit" disabled="{{submitting}}">
+    {{submitting ? '发布中…' : '发布'}}
+  </button>
+</view>

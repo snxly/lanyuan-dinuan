@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>兰园地暖 · 设计原型</title>
+<style>
+  :root {
+    --amber: #e8890c;
+    --amber-light: #fef3e4;
+    --ember: #d4571e;
+    --warm-100: #fef9f4;
+    --warm-200: #fdf0e4;
+    --warm-300: #f5e1ce;
+    --warm-600: #b87a4a;
+    --warm-800: #5c3a1e;
+    --warm-900: #2d1a0a;
+    --cool-400: #a0b4c0;
+    --green: #4a9c5b;
+    --green-bg: #edf7ef;
+    --red: #c0392b;
+    --red-bg: #fef0ef;
+    --radius-sm: 8px;
+    --radius: 14px;
+    --radius-lg: 20px;
+    --shadow-card: 0 2px 12px rgba(92,58,30,0.06);
+    --shadow-float: 0 8px 30px rgba(92,58,30,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif;
+    background: #f2ece6;
+    display: flex; justify-content: center; align-items: center;
+    min-height: 100vh;
+  }
+
+  .phone {
+    width: 375px; height: 812px;
+    background: var(--warm-100);
+    border-radius: 36px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(45,26,10,0.15), 0 0 0 2px #2d1a0a;
+    position: relative;
+    display: flex; flex-direction: column;
+  }
+
+  /* Header */
+  .header {
+    padding: 48px 20px 16px;
+    background: linear-gradient(175deg, #fef8f2 0%, #fdf0e4 100%);
+    border-bottom: 1px solid var(--warm-300);
+    flex-shrink: 0;
+  }
+  .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .header-title { font-size: 17px; font-weight: 700; color: var(--warm-900); letter-spacing: 0.5px; }
+  .header-sub { font-size: 12px; color: var(--warm-600); }
+  .community-badge {
+    display: flex; align-items: center; gap: 4px;
+    background: white; padding: 5px 10px; border-radius: 20px;
+    font-size: 12px; color: var(--warm-800);
+    box-shadow: var(--shadow-card); cursor: pointer;
+  }
+  .community-badge::after { content: "▾"; font-size: 10px; color: var(--warm-600); }
+
+  /* Content */
+  .content { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+
+  /* ===== TAB 1: Dashboard ===== */
+  .tab-content { display: none; padding: 16px; }
+  .tab-content.active { display: block; }
+
+  .kpi-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px;
+  }
+  .kpi-card {
+    background: white; border-radius: var(--radius); padding: 16px;
+    box-shadow: var(--shadow-card);
+    position: relative; overflow: hidden;
+  }
+  .kpi-card.featured {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, #fef8f2 0%, #fef3e4 100%);
+    border: 1.5px solid var(--warm-300);
+    display: flex; align-items: center; gap: 16px;
+  }
+  .kpi-icon {
+    width: 48px; height: 48px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center; font-size: 22px;
+    flex-shrink: 0;
+  }
+  .kpi-icon.fire { background: #fef0e4; color: var(--ember); }
+  .kpi-icon.people { background: #e8f4ea; color: var(--green); }
+  .kpi-icon.money { background: #fef4e8; color: var(--amber); }
+  .kpi-icon.rise { background: #e8f0f8; color: #3a7db8; }
+  .kpi-label { font-size: 12px; color: var(--warm-600); margin-bottom: 4px; }
+  .kpi-value { font-size: 28px; font-weight: 800; color: var(--warm-900); letter-spacing: -0.5px; }
+  .kpi-unit { font-size: 13px; font-weight: 500; color: var(--warm-600); margin-left: 2px; }
+  .kpi-sub { font-size: 11px; color: var(--warm-600); margin-top: 2px; }
+
+  .progress-wrap { margin-top: 8px; }
+  .progress-text { display: flex; justify-content: space-between; font-size: 11px; color: var(--warm-600); margin-bottom: 4px; }
+  .progress-bar {
+    height: 6px; background: var(--warm-300); border-radius: 3px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, var(--amber), var(--ember));
+    border-radius: 3px; transition: width 0.8s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .section { margin-bottom: 16px; }
+  .section-title {
+    font-size: 15px; font-weight: 700; color: var(--warm-900);
+    margin-bottom: 10px; display: flex; align-items: center; gap: 6px;
+  }
+  .section-title::before {
+    content: ""; width: 3px; height: 16px; background: var(--amber);
+    border-radius: 2px; display: inline-block;
+  }
+
+  /* Chart */
+  .chart-card {
+    background: white; border-radius: var(--radius); padding: 16px;
+    box-shadow: var(--shadow-card);
+  }
+  .chart-container { display: flex; align-items: flex-end; gap: 4px; height: 120px; padding-top: 8px; }
+  .chart-bar-wrap {
+    flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%;
+    justify-content: flex-end;
+  }
+  .chart-bar {
+    width: 100%; max-width: 28px; background: linear-gradient(180deg, var(--ember) 0%, var(--amber) 100%);
+    border-radius: 4px 4px 0 0; transition: height 0.6s cubic-bezier(0.4,0,0.2,1);
+    min-height: 4px; position: relative;
+  }
+  .chart-bar.today { background: linear-gradient(180deg, #2d1a0a 0%, var(--ember) 100%); }
+  .chart-label { font-size: 9px; color: var(--warm-600); margin-top: 4px; }
+
+  /* Payment list */
+  .payment-list { display: flex; flex-direction: column; gap: 6px; }
+  .payment-item {
+    background: white; border-radius: var(--radius-sm); padding: 12px 14px;
+    box-shadow: var(--shadow-card); display: flex; justify-content: space-between; align-items: center;
+  }
+  .payment-info { display: flex; flex-direction: column; gap: 2px; }
+  .payment-amount { font-size: 16px; font-weight: 700; color: var(--warm-900); }
+  .payment-time { font-size: 11px; color: var(--cool-400); }
+  .payment-no { font-size: 10px; color: var(--warm-600); font-family: monospace; }
+
+  /* ===== TAB 2: Feed ===== */
+  .feed-list { display: flex; flex-direction: column; gap: 12px; }
+  .feed-card {
+    background: white; border-radius: var(--radius); padding: 16px;
+    box-shadow: var(--shadow-card);
+  }
+  .feed-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .feed-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .feed-avatar.a1 { background: #ffe8d6; }
+  .feed-avatar.a2 { background: #d6ecff; }
+  .feed-avatar.a3 { background: #e8d6ff; }
+  .feed-avatar.a4 { background: #d6ffe8; }
+
+  .feed-user { font-size: 14px; font-weight: 600; color: var(--warm-900); }
+  .feed-room { font-size: 11px; color: var(--warm-600); }
+  .feed-time { font-size: 11px; color: var(--cool-400); }
+
+  .feed-tags { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+  .feed-tag {
+    padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: 500;
+  }
+  .tag-temp { background: var(--amber-light); color: var(--amber); }
+  .tag-satisfied { background: var(--green-bg); color: var(--green); }
+  .tag-unsatisfied { background: var(--red-bg); color: var(--red); }
+  .tag-warm { background: #fef3e4; color: #d4571e; }
+
+  .feed-text { font-size: 14px; color: var(--warm-800); line-height: 1.6; margin-bottom: 10px; }
+  .feed-image {
+    width: 100%; border-radius: 10px; margin-bottom: 10px;
+    max-height: 200px; object-fit: cover;
+  }
+
+  .feed-actions { display: flex; gap: 20px; align-items: center; padding-top: 8px; border-top: 1px solid var(--warm-200); }
+  .feed-action {
+    display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--warm-600);
+    cursor: pointer; background: none; border: none; padding: 0;
+  }
+  .feed-action svg { width: 16px; height: 16px; }
+
+  /* FAB */
+  .fab {
+    position: absolute; bottom: 24px; right: 20px;
+    width: 52px; height: 52px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--amber) 0%, var(--ember) 100%);
+    color: white; font-size: 24px; border: none;
+    box-shadow: 0 4px 16px rgba(212,87,30,0.35);
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: transform 0.2s, box-shadow 0.2s; z-index: 10;
+  }
+  .fab:active { transform: scale(0.95); box-shadow: 0 2px 8px rgba(212,87,30,0.25); }
+
+  /* ===== TAB 3: AI Chat ===== */
+  .chat-list { display: flex; flex-direction: column; gap: 12px; }
+  .chat-msg {
+    display: flex; gap: 8px; max-width: 90%;
+    animation: fadeUp 0.3s ease-out;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .chat-msg.user { align-self: flex-end; flex-direction: row-reverse; }
+  .chat-avatar {
+    width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 14px;
+  }
+  .chat-avatar.ai { background: #fef0e4; }
+  .chat-avatar.user { background: #e0e8f0; }
+  .chat-bubble {
+    padding: 10px 14px; border-radius: 16px; font-size: 13px; line-height: 1.5;
+  }
+  .chat-msg.ai .chat-bubble {
+    background: white; color: var(--warm-800);
+    border-top-left-radius: 4px; box-shadow: var(--shadow-card);
+  }
+  .chat-msg.user .chat-bubble {
+    background: linear-gradient(135deg, #fef3e4, #fef8f2);
+    color: var(--warm-900); border-top-right-radius: 4px;
+    box-shadow: var(--shadow-card);
+  }
+  .chat-data {
+    margin-top: 8px; background: var(--warm-100); border-radius: 8px;
+    overflow: hidden; font-size: 11px;
+  }
+  .chat-data-row {
+    display: flex; justify-content: space-between; padding: 6px 10px;
+    border-bottom: 1px solid var(--warm-200);
+  }
+  .chat-data-row:last-child { border-bottom: none; }
+  .chat-data-row .label { color: var(--warm-600); }
+  .chat-data-row .value { color: var(--warm-900); font-weight: 600; }
+  .cursor-blink { display: inline-block; width: 2px; height: 14px; background: var(--amber); animation: blink 0.8s infinite; vertical-align: text-bottom; margin-left: 2px; }
+  @keyframes blink { 0%,50% { opacity: 1; } 51%,100% { opacity: 0; } }
+
+  .chat-input-wrap {
+    display: flex; gap: 8px; padding: 10px 0; border-top: 1px solid var(--warm-200);
+    margin-top: 8px;
+  }
+  .chat-input {
+    flex: 1; border: 1.5px solid var(--warm-300); border-radius: 22px;
+    padding: 10px 16px; font-size: 13px; outline: none; background: white;
+    font-family: inherit; color: var(--warm-900);
+  }
+  .chat-input:focus { border-color: var(--amber); }
+  .chat-send {
+    width: 40px; height: 40px; border-radius: 50%; border: none;
+    background: linear-gradient(135deg, var(--amber), var(--ember));
+    color: white; font-size: 18px; cursor: pointer; flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(212,87,30,0.25);
+  }
+
+  /* ===== TAB 4: Profile ===== */
+  .profile-card {
+    background: white; border-radius: var(--radius); padding: 24px;
+    box-shadow: var(--shadow-card); text-align: center; margin-bottom: 16px;
+  }
+  .profile-avatar {
+    width: 72px; height: 72px; border-radius: 50%; background: var(--warm-300);
+    margin: 0 auto 12px; display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+  }
+  .profile-name { font-size: 18px; font-weight: 700; color: var(--warm-900); }
+  .profile-id { font-size: 12px; color: var(--warm-600); margin-top: 4px; }
+  .login-btn {
+    display: block; width: 100%; padding: 14px; border: none; border-radius: var(--radius);
+    background: linear-gradient(135deg, #07c160, #06ad56);
+    color: white; font-size: 16px; font-weight: 600; cursor: pointer;
+    box-shadow: 0 2px 8px rgba(7,193,96,0.3);
+  }
+  .my-posts-title { font-size: 14px; font-weight: 700; color: var(--warm-900); margin-bottom: 8px; }
+  .my-post-item {
+    background: white; border-radius: var(--radius-sm); padding: 12px; margin-bottom: 6px;
+    box-shadow: var(--shadow-card); font-size: 13px; color: var(--warm-800);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .my-post-date { font-size: 11px; color: var(--warm-600); }
+
+  /* ===== Tab Bar ===== */
+  .tabbar {
+    display: flex; border-top: 1px solid var(--warm-300);
+    background: rgba(254,249,244,0.95); backdrop-filter: blur(12px);
+    flex-shrink: 0;
+  }
+  .tab-item {
+    flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    padding: 8px 0 20px; cursor: pointer; border: none; background: none;
+    font-size: 10px; color: var(--warm-600); transition: color 0.2s;
+    font-family: inherit;
+  }
+  .tab-item.active { color: var(--ember); }
+  .tab-item svg { width: 22px; height: 22px; }
+  .tab-item.active svg path { fill: var(--ember); }
+
+  /* Publish modal */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(45,26,10,0.5); z-index: 20;
+    display: none; align-items: flex-end; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-sheet {
+    background: var(--warm-100); width: 375px; max-height: 85vh;
+    border-radius: 20px 20px 0 0; padding: 20px; overflow-y: auto;
+    animation: slideUp 0.3s ease-out;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+  .modal-header {
+    font-size: 16px; font-weight: 700; color: var(--warm-900);
+    text-align: center; margin-bottom: 16px;
+  }
+  .form-group { margin-bottom: 14px; }
+  .form-label { font-size: 13px; color: var(--warm-800); font-weight: 600; margin-bottom: 4px; display: block; }
+  .form-input, .form-select, .form-textarea {
+    width: 100%; padding: 10px 12px; border: 1.5px solid var(--warm-300);
+    border-radius: var(--radius-sm); font-size: 14px; outline: none;
+    background: white; font-family: inherit; color: var(--warm-900);
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--amber); }
+  .form-textarea { height: 80px; resize: none; }
+  .tag-select { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag-option {
+    padding: 6px 14px; border-radius: 20px; font-size: 12px; border: 1.5px solid var(--warm-300);
+    background: white; cursor: pointer; font-family: inherit; color: var(--warm-800);
+    transition: all 0.2s;
+  }
+  .tag-option.selected { background: var(--amber-light); border-color: var(--amber); color: var(--amber); }
+  .form-actions { display: flex; gap: 10px; margin-top: 20px; }
+  .btn {
+    flex: 1; padding: 12px; border-radius: var(--radius); font-size: 14px; font-weight: 600;
+    cursor: pointer; border: none; font-family: inherit;
+  }
+  .btn-cancel { background: var(--warm-200); color: var(--warm-800); }
+  .btn-submit { background: linear-gradient(135deg, var(--amber), var(--ember)); color: white; }
+  .btn-submit:disabled { opacity: 0.5; pointer-events: none; }
+  .image-upload {
+    width: 80px; height: 80px; border: 1.5px dashed var(--warm-300); border-radius: 10px;
+    display: flex; align-items: center; justify-content: center; font-size: 24px;
+    color: var(--warm-600); cursor: pointer; background: white;
+  }
+  .required-star { color: var(--red); }
+  .form-hint { font-size: 11px; color: var(--warm-600); margin-top: 2px; }
+</style>
+</head>
+<body>
+<div class="phone" id="app">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-top">
+      <div>
+        <div class="header-title" id="headerTitle">缴费看板</div>
+        <div class="header-sub">兰园地暖 · 2024-2025供暖季</div>
+      </div>
+      <div class="community-badge" onclick="switchCommunity()">
+        <span id="communityName">东方兰园</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="content" id="content">
+
+    <!-- TAB 1: 缴费看板 -->
+    <div class="tab-content active" id="tab-dashboard">
+      <div class="kpi-grid">
+        <div class="kpi-card featured">
+          <div class="kpi-icon fire">🔥</div>
+          <div style="flex:1;">
+            <div class="kpi-label">缴费完成进度</div>
+            <div style="display:flex;align-items:baseline;gap:6px;">
+              <span class="kpi-value">612</span><span class="kpi-unit">户</span>
+              <span style="font-size:13px;color:var(--warm-600);">/ 1516户</span>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-text"><span>缴费率</span><span>40.4%</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:40.4%"></div></div>
+            </div>
+            <div class="kpi-sub" style="margin-top:6px;color:var(--red);">⚠ 距离40%开通线还差 - 个缴费用户</div>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon people">📋</div>
+          <div class="kpi-label">已缴费户数</div>
+          <div class="kpi-value">612<span class="kpi-unit">户</span></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon rise">📈</div>
+          <div class="kpi-label">今日新增</div>
+          <div class="kpi-value">23<span class="kpi-unit">户</span></div>
+          <div class="kpi-sub">较昨日 +5 户</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon money">💰</div>
+          <div class="kpi-label">缴费总金额</div>
+          <div class="kpi-value">240.2<span class="kpi-unit">万</span></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">每日缴费趋势</div>
+        <div class="chart-card">
+          <div class="chart-container" id="chart"></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">最新缴费明细</div>
+        <div class="payment-list" id="paymentList"></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: 温度社区 -->
+    <div class="tab-content" id="tab-feed">
+      <div class="feed-list" id="feedList"></div>
+      <button class="fab" onclick="openPublish()" style="position:sticky;">+</button>
+    </div>
+
+    <!-- TAB 3: AI查询 -->
+    <div class="tab-content" id="tab-ai">
+      <div style="font-size:12px;color:var(--warm-600);text-align:center;padding:12px;background:var(--warm-200);border-radius:10px;margin-bottom:12px;">
+        💡 试试问：3号楼缴费率是多少？有哪些业主还没缴费？
+      </div>
+      <div class="chat-list" id="chatList"></div>
+      <div class="chat-input-wrap">
+        <input class="chat-input" id="chatInput" placeholder="输入你想查询的问题…" onkeydown="if(event.key==='Enter')sendMessage()">
+        <button class="chat-send" onclick="sendMessage()">➤</button>
+      </div>
+    </div>
+
+    <!-- TAB 4: 我的 -->
+    <div class="tab-content" id="tab-mine">
+      <div class="profile-card">
+        <div class="profile-avatar">👤</div>
+        <div class="profile-name">点击登录</div>
+        <div class="profile-id">登录后可发布温度动态</div>
+        <button class="login-btn" style="margin-top:16px;" onclick="mockLogin()">微信一键登录</button>
+      </div>
+      <div class="my-posts-title">我的动态</div>
+      <div style="font-size:13px;color:var(--warm-600);text-align:center;padding:20px;">登录后可查看</div>
+    </div>
+  </div>
+
+  <!-- Tab Bar -->
+  <div class="tabbar">
+    <button class="tab-item active" data-tab="dashboard" onclick="switchTab('dashboard')">
+      <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="2" fill="currentColor"/><rect x="14" y="3" width="7" height="7" rx="2" fill="currentColor"/><rect x="3" y="14" width="7" height="7" rx="2" fill="currentColor"/><rect x="14" y="14" width="7" height="7" rx="2" fill="currentColor"/></svg>
+      缴费看板
+    </button>
+    <button class="tab-item" data-tab="feed" onclick="switchTab('feed')">
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.5"/><circle cx="8" cy="10" r="2" fill="currentColor"/><path d="M4 18c0-2.4 3.6-4.5 8-4.5s8 2.1 8 4.5" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+      温度社区
+    </button>
+    <button class="tab-item" data-tab="ai" onclick="switchTab('ai')">
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.5"/><path d="M8 10h8M8 14h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      AI查询
+    </button>
+    <button class="tab-item" data-tab="mine" onclick="switchTab('mine')">
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2.5"/><path d="M4 22c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="currentColor" stroke-width="2.5"/></svg>
+      我的
+    </button>
+  </div>
+
+  <!-- Publish Modal -->
+  <div class="modal-overlay" id="publishModal">
+    <div class="modal-sheet">
+      <div class="modal-header">发布温度动态</div>
+      <div class="form-group">
+        <label class="form-label">选择小区</label>
+        <select class="form-select" id="pubCommunity">
+          <option value="1">东方兰园</option>
+          <option value="2">格调壹品</option>
+          <option value="3">天虹菁英汇</option>
+          <option value="4">金泰悦城</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <div class="form-group" style="flex:1;">
+          <label class="form-label">楼栋</label>
+          <input class="form-input" id="pubBuilding" placeholder="例：3">
+        </div>
+        <div class="form-group" style="flex:1;">
+          <label class="form-label">单元</label>
+          <input class="form-input" id="pubUnit" placeholder="例：2">
+        </div>
+        <div class="form-group" style="flex:1;">
+          <label class="form-label">房号</label>
+          <input class="form-input" id="pubRoom" placeholder="例：101">
+        </div>
+      </div>
+      <div id="roomValidateMsg" style="font-size:11px;margin-bottom:8px;display:none;"></div>
+      <div class="form-group">
+        <label class="form-label">温度范围</label>
+        <div class="tag-select" id="tempSelect">
+          <button class="tag-option" data-val="18度以下">18度以下</button>
+          <button class="tag-option" data-val="18-20">18-20°C</button>
+          <button class="tag-option selected" data-val="20-22">20-22°C</button>
+          <button class="tag-option" data-val="22-24">22-24°C</button>
+          <button class="tag-option" data-val="24度以上">24度以上</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">满意程度</label>
+        <div class="tag-select" id="satisfactionSelect">
+          <button class="tag-option selected" data-val="满意">满意</button>
+          <button class="tag-option" data-val="还行">还行</button>
+          <button class="tag-option" data-val="不满意">不满意</button>
+          <button class="tag-option" data-val="很生气">很生气</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">房间位置</label>
+        <div class="tag-select" id="locationSelect">
+          <button class="tag-option selected" data-val="客厅">客厅</button>
+          <button class="tag-option" data-val="南向房间">南向房间</button>
+          <button class="tag-option" data-val="北向房间">北向房间</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">说点什么</label>
+        <textarea class="form-textarea" id="pubNotes" placeholder="分享你家的温度情况…"></textarea>
+      </div>
+      <div class="form-group" id="imageUploadGroup">
+        <label class="form-label">上传照片 <span class="form-hint">（选填）</span></label>
+        <div class="image-upload" onclick="this.innerHTML='✅'">📷</div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-cancel" onclick="closePublish()">取消</button>
+        <button class="btn btn-submit" id="pubSubmit" onclick="submitPublish()">发布</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // ===== Data =====
+  const chartData = [
+    { date: '5.13', count: 8 }, { date: '5.14', count: 12 }, { date: '5.15', count: 5 },
+    { date: '5.16', count: 18 }, { date: '5.17', count: 22 }, { date: '5.18', count: 10 },
+    { date: '5.19', count: 26 }, { date: '5.20', count: 20 }, { date: '5.21', count: 15 },
+    { date: '5.22', count: 23 }, { date: '5.23', count: 30 },
+  ];
+
+  const payments = [
+    { time: '2024-05-23 14:22:10', amount: '3,924.96', no: 'LSBKQYZF202405230014' },
+    { time: '2024-05-23 13:18:45', amount: '3,924.96', no: 'LSBKQYZF202405230013' },
+    { time: '2024-05-23 12:05:33', amount: '3,924.96', no: 'LSBKQYZF202405230012' },
+    { time: '2024-05-23 11:40:22', amount: '3,924.96', no: 'LSBKQYZF202405230011' },
+    { time: '2024-05-23 10:15:08', amount: '3,924.96', no: 'LSBKQYZF202405230010' },
+    { time: '2024-05-23 09:32:17', amount: '3,924.96', no: 'LSBKQYZF202405230009' },
+    { time: '2024-05-23 09:08:55', amount: '3,924.96', no: 'LSBKQYZF202405230008' },
+    { time: '2024-05-23 08:44:30', amount: '3,924.96', no: 'LSBKQYZF202405230007' },
+  ];
+
+  const feeds = [
+    {
+      avatar: 'a1', emoji: '🏠', user: '东方之珠', room: '3-2-101', time: '1小时前',
+      tags: [{ text: '22-24°C', cls: 'tag-temp' }, { text: '满意', cls: 'tag-satisfied' }, { text: '客厅', cls: 'tag-warm' }],
+      text: '地暖效果真不错！客厅温度稳定在23度左右，孩子在客厅光脚跑都很舒服~',
+      image: null, likes: 12, comments: 3,
+    },
+    {
+      avatar: 'a2', emoji: '❄️', user: '冬日暖阳', room: '1-1-502', time: '3小时前',
+      tags: [{ text: '18度以下', cls: 'tag-temp' }, { text: '很生气', cls: 'tag-unsatisfied' }, { text: '北向房间', cls: 'tag-warm' }],
+      text: '北向次卧温度只有17度，打电话给热力公司也没人管，太失望了！',
+      image: null, likes: 28, comments: 8,
+    },
+    {
+      avatar: 'a3', emoji: '🌡️', user: '温暖如春', room: '6-3-801', time: '5小时前',
+      tags: [{ text: '24度以上', cls: 'tag-temp' }, { text: '满意', cls: 'tag-satisfied' }, { text: '南向房间', cls: 'tag-warm' }],
+      text: '阳光好的时候温度能到25度，开了一点窗刚刚好。南向房间采光好，冬天太幸福了！',
+      image: null, likes: 6, comments: 1,
+    },
+    {
+      avatar: 'a4', emoji: '😤', user: '冷风中瑟瑟发抖', room: '2-1-203', time: '昨天',
+      tags: [{ text: '18-20°C', cls: 'tag-temp' }, { text: '不满意', cls: 'tag-unsatisfied' }, { text: '客厅', cls: 'tag-warm' }],
+      text: '温度一直上不去，光脚踩地砖还是凉。希望供热公司能加压！',
+      image: null, likes: 15, comments: 5,
+    },
+  ];
+
+  // ===== Init =====
+  function init() {
+    renderChart();
+    renderPayments();
+    renderFeeds();
+    renderAIChat();
+  }
+
+  // ===== Tab Switching =====
+  function switchTab(tab) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-item').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+    document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+
+    const titles = { dashboard: '缴费看板', feed: '温度社区', ai: 'AI查询', mine: '我的' };
+    document.getElementById('headerTitle').textContent = titles[tab];
+
+    // Hide FAB when not on feed tab
+    const fab = document.querySelector('.fab');
+    if (fab) fab.style.display = tab === 'feed' ? 'flex' : 'none';
+  }
+
+  // ===== Chart =====
+  function renderChart() {
+    const max = Math.max(...chartData.map(d => d.count));
+    const chart = document.getElementById('chart');
+    chart.innerHTML = chartData.map(d => {
+      const h = (d.count / max) * 100;
+      const isToday = d.date === '5.23';
+      return `<div class="chart-bar-wrap">
+        <div class="chart-bar${isToday ? ' today' : ''}" style="height:${h}%" title="${d.count}户"></div>
+        <span class="chart-label">${d.date}</span>
+      </div>`;
+    }).join('');
+  }
+
+  // ===== Payment List =====
+  function renderPayments() {
+    const list = document.getElementById('paymentList');
+    list.innerHTML = payments.map(p => `
+      <div class="payment-item">
+        <div class="payment-info">
+          <span class="payment-amount">¥${p.amount}</span>
+          <span class="payment-time">${p.time}</span>
+        </div>
+        <span class="payment-no">${p.no}</span>
+      </div>
+    `).join('');
+  }
+
+  // ===== Feed =====
+  function renderFeeds() {
+    const list = document.getElementById('feedList');
+    list.innerHTML = feeds.map(f => `
+      <div class="feed-card">
+        <div class="feed-header">
+          <div class="feed-avatar ${f.avatar}">${f.emoji}</div>
+          <div style="flex:1;">
+            <div class="feed-user">${f.user}</div>
+            <div class="feed-room">${f.room}</div>
+          </div>
+          <span class="feed-time">${f.time}</span>
+        </div>
+        <div class="feed-tags">
+          ${f.tags.map(t => `<span class="feed-tag ${t.cls}">${t.text}</span>`).join('')}
+        </div>
+        <div class="feed-text">${f.text}</div>
+        ${f.image ? `<img class="feed-image" src="${f.image}" alt="温度照片">` : ''}
+        <div class="feed-actions">
+          <button class="feed-action" onclick="this.innerHTML=this.innerHTML.includes('❤️')?this.innerHTML.replace('❤️','🤍'):this.innerHTML.replace('🤍','❤️')">
+            <span>🤍</span> ${f.likes}
+          </button>
+          <button class="feed-action">
+            <span>💬</span> ${f.comments}
+          </button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // ===== AI Chat =====
+  const aiMessages = [
+    { role: 'ai', text: "**3号楼共有 132 户**，其中已缴费 **56 户**，缴费率 **42.4%**。\n\n已缴费业主：", data: [
+      { label: '已缴费', value: '56 户' },
+      { label: '未缴费', value: '76 户' },
+      { label: '缴费率', value: '42.4%' },
+      { label: '总金额', value: '¥ 219,797.76' },
+    ]},
+  ];
+
+  function renderAIChat() {
+    const list = document.getElementById('chatList');
+    list.innerHTML = aiMessages.map(m => {
+      let dataHtml = '';
+      if (m.data) {
+        dataHtml = '<div class="chat-data">' + m.data.map(d =>
+          `<div class="chat-data-row"><span class="label">${d.label}</span><span class="value">${d.value}</span></div>`
+        ).join('') + '</div>';
+      }
+      return `<div class="chat-msg ${m.role}">
+        <div class="chat-avatar ${m.role}">${m.role === 'ai' ? '🤖' : '👤'}</div>
+        <div class="chat-bubble">${m.text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>')}${dataHtml}</div>
+      </div>`;
+    }).join('');
+  }
+
+  function sendMessage() {
+    const input = document.getElementById('chatInput');
+    const text = input.value.trim();
+    if (!text) return;
+
+    const list = document.getElementById('chatList');
+    const userMsg = `<div class="chat-msg user">
+      <div class="chat-avatar user">👤</div>
+      <div class="chat-bubble">${text}</div>
+    </div>`;
+    list.innerHTML += userMsg;
+    input.value = '';
+
+    // Simulate streaming AI response
+    const aiDiv = document.createElement('div');
+    aiDiv.className = 'chat-msg ai';
+    aiDiv.innerHTML = '<div class="chat-avatar ai">🤖</div><div class="chat-bubble"><span class="cursor-blink"></span></div>';
+    list.appendChild(aiDiv);
+    const bubble = aiDiv.querySelector('.chat-bubble');
+
+    const response = "根据查询，当前缴费总户数为 **612 户**，占总户数的 **40.4%**。已满足热力公司要求的40%最低缴费率，供暖已开通。\n\n最近一笔缴费发生在 2024-05-23 14:22:10，金额 ¥3,924.96。";
+    let i = 0;
+    const stream = setInterval(() => {
+      if (i < response.length) {
+        bubble.innerHTML = response.substring(0, i + 1).replace(/\*\*(.+?)\*\$/g, '<strong>$1</strong>') + '<span class="cursor-blink"></span>';
+        i++;
+      } else {
+        clearInterval(stream);
+        bubble.innerHTML = response.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+      }
+    }, 30);
+
+    list.scrollTop = list.scrollHeight;
+  }
+
+  // ===== Publish Modal =====
+  function openPublish() {
+    document.getElementById('publishModal').classList.add('open');
+    updateImageRequirement();
+  }
+  function closePublish() {
+    document.getElementById('publishModal').classList.remove('open');
+  }
+
+  // Tag select handlers
+  document.addEventListener('click', function(e) {
+    if (e.target.closest('.tag-option')) {
+      const btn = e.target.closest('.tag-option');
+      const parent = btn.parentElement;
+      parent.querySelectorAll('.tag-option').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+
+      // Update image requirement when satisfaction changes
+      if (parent.id === 'satisfactionSelect') {
+        updateImageRequirement();
+      }
+    }
+  });
+
+  function updateImageRequirement() {
+    const sat = document.querySelector('#satisfactionSelect .tag-option.selected')?.dataset.val;
+    const imgGroup = document.getElementById('imageUploadGroup');
+    const label = imgGroup.querySelector('.form-label');
+    if (sat === '不满意' || sat === '很生气') {
+      label.innerHTML = '上传照片 <span class="required-star">*</span> <span class="form-hint">（吐槽温度低必须带图）</span>';
+    } else {
+      label.innerHTML = '上传照片 <span class="form-hint">（选填）</span>';
+    }
+  }
+
+  function submitPublish() {
+    const building = document.getElementById('pubBuilding').value.trim();
+    const unit = document.getElementById('pubUnit').value.trim();
+    const room = document.getElementById('pubRoom').value.trim();
+    const sat = document.querySelector('#satisfactionSelect .tag-option.selected')?.dataset.val;
+
+    // Validate room
+    if (!building || !unit || !room) {
+      document.getElementById('roomValidateMsg').style.display = 'block';
+      document.getElementById('roomValidateMsg').style.color = 'var(--red)';
+      document.getElementById('roomValidateMsg').textContent = '请填写完整的房间信息';
+      return;
+    }
+
+    // Mock room validation
+    document.getElementById('roomValidateMsg').style.display = 'block';
+    document.getElementById('roomValidateMsg').style.color = 'var(--green)';
+    document.getElementById('roomValidateMsg').textContent = `✅ 验证通过：${building}号楼${unit}单元${room}室`;
+
+    // Check image requirement
+    if ((sat === '不满意' || sat === '很生气')) {
+      // In real app, check if image uploaded
+    }
+
+    closePublish();
+  }
+
+  // ===== Login =====
+  function mockLogin() {
+    document.querySelector('.profile-avatar').textContent = '😊';
+    document.querySelector('.profile-name').textContent = '东方之珠';
+    document.querySelector('.profile-id').textContent = '已登录 · 绑定房号: 3-2-101';
+    document.querySelector('.login-btn').style.display = 'none';
+    document.querySelector('#tab-mine .my-posts-title + div').innerHTML = `
+      <div class="my-post-item"><span>客厅温度23度，很满意~</span><span class="my-post-date">2024-05-23</span></div>
+      <div class="my-post-item"><span>地暖终于开了！</span><span class="my-post-date">2024-05-20</span></div>
+    `;
+  }
+
+  // ===== Community switch =====
+  function switchCommunity() {
+    const communities = ['东方兰园', '格调壹品', '天虹菁英汇', '金泰悦城'];
+    const current = document.getElementById('communityName').textContent;
+    const idx = communities.indexOf(current);
+    const next = communities[(idx + 1) % communities.length];
+    document.getElementById('communityName').textContent = next;
+  }
+
+  init();
+</script>
+</body>
+</html>

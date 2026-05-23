@@ -1,0 +1,34 @@
+<view class="page">
+  <view wx:for="{{feeds}}" wx:key="id" class="feed-card" data-id="{{item.id}}" bindtap="onFeedTap">
+    <view class="feed-header">
+      <image class="feed-avatar" src="{{item.avatar_url || '/images/default-avatar.png'}}" mode="aspectFill" />
+      <view class="feed-user-info">
+        <text class="feed-nickname">{{item.nickname}}</text>
+        <text class="feed-room">{{item.building_number}}号楼{{item.unit_number}}单元</text>
+      </view>
+      <text class="feed-time">{{item.record_time}}</text>
+    </view>
+
+    <view class="feed-tags">
+      <text class="tag tag-temp">{{item.temperature_range}}</text>
+      <text class="tag {{item.satisfaction_level === '满意' || item.satisfaction_level === '还行' ? 'tag-good' : 'tag-bad'}}">{{item.satisfaction_level}}</text>
+    </view>
+
+    <view wx:if="{{item.notes}}" class="feed-text">{{item.notes}}</view>
+    <image wx:if="{{item.image_url}}" class="feed-image" src="{{item.image_url}}" mode="widthFix" />
+
+    <view class="feed-actions">
+      <view class="feed-action" data-id="{{item.id}}" catchtap="onLike">
+        <text>❤️ {{item.like_count}}</text>
+      </view>
+      <view class="feed-action">
+        <text>💬 {{item.comment_count}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{!hasMore && feeds.length > 0}}" class="no-more">没有更多了</view>
+  <view wx:if="{{feeds.length === 0 && !loading}}" class="empty">暂无动态，快来发布第一条吧</view>
+
+  <view class="fab" bindtap="onFabTap">+</view>
+</view>

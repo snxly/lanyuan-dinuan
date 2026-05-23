@@ -1,0 +1,28 @@
+<view class="page">
+  <view wx:if="{{!loggedIn}}" class="login-area">
+    <view class="avatar-placeholder">👤</view>
+    <text class="login-hint">登录后可发布温度动态</text>
+    <button class="login-btn" bindtap="onLogin">微信一键登录</button>
+  </view>
+
+  <view wx:else>
+    <view class="profile">
+      <image class="profile-avatar" src="{{user.avatar_url || '/images/default-avatar.png'}}" mode="aspectFill" />
+      <view>
+        <text class="profile-name">{{user.nickname}}</text>
+        <text class="profile-id">ID: {{user.id}}</text>
+      </view>
+      <button class="logout-btn" bindtap="onLogout">退出</button>
+    </view>
+
+    <view class="section-title">我的动态</view>
+    <view wx:for="{{myFeeds}}" wx:key="id" class="my-feed-item">
+      <view>
+        <text class="my-feed-temp">{{item.temperature_range}}</text>
+        <text class="my-feed-satis">{{item.satisfaction_level}}</text>
+      </view>
+      <text class="my-feed-time">{{item.record_time}}</text>
+    </view>
+    <view wx:if="{{myFeeds.length === 0}}" class="empty">暂无动态</view>
+  </view>
+</view>

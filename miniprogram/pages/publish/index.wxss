@@ -1,0 +1,38 @@
+.page { padding: 16px; }
+.form-group { margin-bottom: 16px; }
+.form-label { font-size: 13px; font-weight: 600; color: #5c3a1e; margin-bottom: 6px; display: block; }
+.required { color: #c0392b; }
+.optional { font-size: 11px; color: #b87a4a; font-weight: 400; }
+.picker, .input {
+  width: 100%; padding: 10px 12px; background: white; border: 1px solid #f5e1ce;
+  border-radius: 8px; font-size: 14px; box-sizing: border-box;
+}
+.form-row { display: flex; gap: 8px; }
+.flex-1 { flex: 1; }
+.textarea {
+  width: 100%; height: 80px; padding: 10px 12px; background: white;
+  border: 1px solid #f5e1ce; border-radius: 8px; font-size: 14px; box-sizing: border-box;
+}
+.validation-msg { margin-bottom: 12px; padding: 8px 12px; border-radius: 8px; font-size: 13px; }
+.validation-msg.valid { background: #edf7ef; color: #4a9c5b; }
+.validation-msg.invalid { background: #fef0ef; color: #c0392b; }
+.image-upload {
+  width: 80px; height: 80px; border: 1px dashed #f5e1ce; border-radius: 10px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: white;
+}
+.upload-icon { font-size: 24px; }
+.upload-text { font-size: 10px; color: #b87a4a; margin-top: 4px; }
+.image-preview-wrap { position: relative; width: 120px; height: 120px; }
+.image-preview { width: 100%; height: 100%; border-radius: 10px; }
+.image-remove {
+  position: absolute; top: -8px; right: -8px; width: 22px; height: 22px;
+  border-radius: 50%; background: #c0392b; color: white;
+  font-size: 12px; text-align: center; line-height: 22px;
+}
+.submit-btn {
+  width: 100%; padding: 14px; border-radius: 14px;
+  background: linear-gradient(135deg, #e8890c, #d4571e);
+  color: white; font-size: 16px; font-weight: 600; border: none;
+}
+.submit-btn[disabled] { opacity: 0.5; }

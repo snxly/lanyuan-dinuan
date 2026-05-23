@@ -1,0 +1,29 @@
+.page { padding: 16px; padding-bottom: 80px; }
+.feed-card {
+  background: white; border-radius: 14px; padding: 16px; margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(92,58,30,0.06);
+}
+.feed-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.feed-avatar { width: 40px; height: 40px; border-radius: 50%; background: #f5e1ce; }
+.feed-user-info { flex: 1; }
+.feed-nickname { font-size: 14px; font-weight: 600; display: block; }
+.feed-room { font-size: 11px; color: #b87a4a; }
+.feed-time { font-size: 11px; color: #a0b4c0; }
+.feed-tags { display: flex; gap: 6px; margin-bottom: 8px; }
+.tag { padding: 3px 8px; border-radius: 12px; font-size: 11px; }
+.tag-temp { background: #fef3e4; color: #e8890c; }
+.tag-good { background: #edf7ef; color: #4a9c5b; }
+.tag-bad { background: #fef0ef; color: #c0392b; }
+.feed-text { font-size: 14px; line-height: 1.6; margin-bottom: 10px; color: #5c3a1e; }
+.feed-image { width: 100%; border-radius: 10px; margin-bottom: 10px; }
+.feed-actions { display: flex; gap: 20px; padding-top: 8px; border-top: 1px solid #fdf0e4; }
+.feed-action { font-size: 13px; color: #b87a4a; }
+.no-more, .empty { text-align: center; padding: 30px; color: #b87a4a; font-size: 13px; }
+
+.fab {
+  position: fixed; bottom: 80px; right: 20px;
+  width: 52px; height: 52px; border-radius: 50%;
+  background: linear-gradient(135deg, #e8890c, #d4571e);
+  color: white; font-size: 28px; line-height: 52px; text-align: center;
+  box-shadow: 0 4px 16px rgba(212,87,30,0.35);
+}

@@ -1,0 +1,50 @@
+{
+  "pages": [
+    "pages/dashboard/index",
+    "pages/feed/index",
+    "pages/feed-detail/index",
+    "pages/publish/index",
+    "pages/ai/index",
+    "pages/mine/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#FEF9F4",
+    "navigationBarTitleText": "兰园地暖",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#B87A4A",
+    "selectedColor": "#D4571E",
+    "backgroundColor": "#FEF9F4",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/dashboard/index",
+        "text": "缴费看板",
+        "iconPath": "",
+        "selectedIconPath": ""
+      },
+      {
+        "pagePath": "pages/feed/index",
+        "text": "温度社区",
+        "iconPath": "",
+        "selectedIconPath": ""
+      },
+      {
+        "pagePath": "pages/ai/index",
+        "text": "AI查询",
+        "iconPath": "",
+        "selectedIconPath": ""
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我的",
+        "iconPath": "",
+        "selectedIconPath": ""
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
